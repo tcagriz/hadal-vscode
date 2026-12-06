@@ -1,7 +1,7 @@
 # Hadal for VS Code
 
-Deep blue dark theme based on the VS Code Abyss theme. Hadal covers the
-workbench, editor, terminal and TextMate token colors.
+Hadal is a deep blue dark theme covering the workbench, editor, terminal and
+TextMate token colors.
 
 ## Install
 

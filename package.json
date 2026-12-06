@@ -1,8 +1,8 @@
 {
   "name": "hadal-theme",
   "displayName": "Hadal",
-  "description": "Deep blue dark theme, based on the VS Code Abyss color theme.",
-  "version": "0.1.2",
+  "description": "Hadal is a deep blue dark theme for VS Code.",
+  "version": "0.1.3",
   "publisher": "tcagriz",
   "author": "tcagriz",
   "license": "MIT",
@@ -28,8 +28,7 @@
     "theme",
     "dark",
     "blue",
-    "hadal",
-    "abyss"
+    "hadal"
   ],
   "contributes": {
     "themes": [
