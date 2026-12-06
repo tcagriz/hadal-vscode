@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Clarify Hadal branding in package metadata and documentation.
+- Use the same Node.js version for package checks and publication.
+
 ## 0.1.2
 
 - Refresh the Marketplace README with installation, requirements, update, support and

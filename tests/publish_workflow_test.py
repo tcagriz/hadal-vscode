@@ -385,6 +385,8 @@ def test_workflow_shape() -> None:
     assert "secrets." not in CHECK
     assert all("environment:" not in job for job in jobs(CHECK).values())
     assert "python3 tests/publish_workflow_test.py" in CHECK
+    check_node = set(re.findall(r"node-version:\s*(\d+)", CHECK))
+    assert check_node and set(re.findall(r"node-version:\s*(\d+)", PUBLISH)) == check_node
 
 
 def main() -> None:
