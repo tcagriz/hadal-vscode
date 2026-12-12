@@ -2,7 +2,7 @@
   "name": "hadal-theme",
   "displayName": "Hadal",
   "description": "Hadal is a deep blue dark theme for VS Code.",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "publisher": "tcagriz",
   "author": "tcagriz",
   "license": "MIT",
@@ -36,6 +36,11 @@
         "label": "Hadal",
         "uiTheme": "vs-dark",
         "path": "./themes/hadal-color-theme.json"
+      },
+      {
+        "label": "Hadal High Contrast",
+        "uiTheme": "hc-black",
+        "path": "./themes/hadal-high-contrast-color-theme.json"
       }
     ]
   }

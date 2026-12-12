@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import importlib.util
 import io
@@ -368,6 +369,7 @@ def test_workflow_shape() -> None:
         assert "published != 'true'" in publish
         assert "secrets." not in PUBLISH
         assert "id-token: write" in publish
+        assert "tests/publish_workflow_test.py --vsix" in validate
     else:
         assert set(re.findall(r"secrets\.([A-Z0-9_]+)", PUBLISH)) == SECRET_NAMES
         assert all(
@@ -389,13 +391,51 @@ def test_workflow_shape() -> None:
     assert check_node and set(re.findall(r"node-version:\s*(\d+)", PUBLISH)) == check_node
 
 
+def check_theme_archive(path: Path) -> None:
+    with zipfile.ZipFile(path) as archive:
+        manifest = json.loads(archive.read("extension/package.json"))
+        themes = {theme["label"]: theme for theme in manifest["contributes"]["themes"]}
+        for label, ui_theme, theme_type in (
+            ("Hadal", "vs-dark", "dark"),
+            ("Hadal High Contrast", "hc-black", "hc"),
+        ):
+            theme = themes[label]
+            assert theme["uiTheme"] == ui_theme
+            data = json.loads(archive.read("extension/" + theme["path"].removeprefix("./")))
+            assert data["name"] == label and data["type"] == theme_type
+
+
+def test_theme_archive_validation() -> None:
+    with tempfile.TemporaryDirectory(prefix="hadal-theme-archive-") as directory:
+        path = Path(directory) / "theme.vsix"
+        manifest = {"contributes": {"themes": [
+            {"label": "Hadal", "uiTheme": "vs-dark", "path": "./themes/base.json"},
+            {"label": "Hadal High Contrast", "uiTheme": "hc-black", "path": "./themes/high.json"},
+        ]}}
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr("extension/package.json", json.dumps(manifest))
+            archive.writestr("extension/themes/base.json", '{"name":"Hadal","type":"dark"}')
+        try:
+            check_theme_archive(path)
+        except KeyError:
+            pass
+        else:
+            raise AssertionError("accepted VSIX missing high-contrast theme")
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--vsix", type=Path)
+    args = parser.parse_args()
     test_metadata_validation()
     test_archive_manifest()
     test_release_asset_idempotence()
     test_inkdrop_registry_status()
     test_marketplace_status()
     test_workflow_shape()
+    test_theme_archive_validation()
+    if args.vsix:
+        check_theme_archive(args.vsix)
 
 
 if __name__ == "__main__":

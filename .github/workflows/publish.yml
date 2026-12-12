@@ -45,6 +45,8 @@ jobs:
           mkdir -p dist
           npx --yes @vscode/vsce@4.1.1 package \
             --out "dist/${{ steps.metadata.outputs.artifact }}"
+      - name: Verify packaged themes
+        run: python3 tests/publish_workflow_test.py --vsix "dist/${{ steps.metadata.outputs.artifact }}"
       - name: Fingerprint package
         id: artifact
         run: |

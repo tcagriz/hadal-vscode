@@ -26,6 +26,7 @@ have merged.
    python3 scripts/release.py metadata --kind vscode --tag "v$version"
    python3 tests/publish_workflow_test.py
    npx --yes @vscode/vsce@4.1.1 package --out "/tmp/hadal-theme-$version.vsix"
+   python3 tests/publish_workflow_test.py --vsix "/tmp/hadal-theme-$version.vsix"
    ```
 
 ## Publish
@@ -42,7 +43,7 @@ The tag triggers `.github/workflows/publish.yml`. The workflow:
 
 1. Requires the tag to contain only `vX.Y.Z`, match `package.json`, match a
    `CHANGELOG.md` heading and be reachable from `main`.
-2. Builds and fingerprints the VSIX once.
+2. Builds the VSIX once, checks that both themes are packaged, and fingerprints it.
 3. Creates or verifies the immutable GitHub release asset without overwriting an
    existing asset.
 4. Requests the protected `production` approval.
