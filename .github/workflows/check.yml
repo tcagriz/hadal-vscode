@@ -19,3 +19,5 @@ jobs:
         run: python3 tests/publish_workflow_test.py
       - name: Package extension
         run: npx --yes @vscode/vsce@4.1.1 package --out /tmp/hadal-theme.vsix
+      - name: Verify packaged themes
+        run: python3 tests/publish_workflow_test.py --vsix /tmp/hadal-theme.vsix

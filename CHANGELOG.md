@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Add the optional Hadal High Contrast theme without changing the existing theme.
+
 ## 0.1.3
 
 - Clarify Hadal branding in package metadata and documentation.

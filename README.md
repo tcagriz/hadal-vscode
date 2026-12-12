@@ -16,7 +16,10 @@ code --install-extension tcagriz.hadal-theme
 ```
 
 Then open the Command Palette, run **Preferences: Color Theme** and select
-**Hadal**.
+**Hadal** or the optional **Hadal High Contrast**.
+
+The variant improves representative opaque contrast pairs, but terminal ANSI
+colors, transparency and extensions may still produce low-contrast states.
 
 ## Install from a VSIX file
 
